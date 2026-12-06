@@ -10,8 +10,72 @@ const controlsEl = document.getElementById("controls");
 
 let countries = [];
 
+const getName = (c) =>
+  typeof c?.name === "string" ? c.name : c?.name?.common || "Unknown";
+
+const getFlag = (c) => {
+  if (c?.flags?.png) return c.flags.png;
+  if (c?.flags?.svg) return c.flags.svg;
+  const code =
+    typeof c?.cca2 === "string" && c.cca2.length === 2
+      ? c.cca2.toLowerCase()
+      : typeof c?.flag === "string" && c.flag.length === 2
+      ? c.flag.toLowerCase()
+      : "";
+  return code ? `https://flagcdn.com/w320/${code}.png` : "";
+};
+
+const getCapital = (c) =>
+  Array.isArray(c?.capital) ? c.capital.join(", ") : c?.capital || "N/A";
+
+const getPop = (c) => {
+  const val = c?.population ?? c?.pop;
+  if (val === undefined || val === null || val === "") return "Not available";
+  const num = Number(val);
+  return Number.isFinite(num) ? num.toLocaleString("en-US") : "Not available";
+};
+
 function setStatus(msg) {
   statusEl.textContent = msg || "";
+}
+
+function renderList() {
+  gridEl.textContent = "";
+  if (!countries.length) return;
+  setStatus("");
+
+  countries.forEach((c) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = getFlag(c);
+    img.alt = getName(c);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = getName(c);
+
+    const cap = document.createElement("p");
+    cap.textContent = `Capital: ${getCapital(c)}`;
+
+    const rgn = document.createElement("p");
+    rgn.textContent = `Region: ${c.region || "N/A"}`;
+
+    const pop = document.createElement("p");
+    pop.textContent = `Population: ${getPop(c)}`;
+
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.dataset.code = c.cca3;
+    btn.textContent = "Details";
+
+    body.append(h3, cap, rgn, pop, btn);
+    card.append(img, body);
+    gridEl.appendChild(card);
+  });
 }
 
 async function loadCountries() {
@@ -21,6 +85,7 @@ async function loadCountries() {
     if (!res.ok) throw new Error(`Error ${res.status}`);
     countries = await res.json();
     setStatus("");
+    renderList();
   } catch (err) {
     console.error(err);
     setStatus("Failed to load countries.");
