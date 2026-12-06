@@ -88,6 +88,43 @@ function renderList() {
   });
 }
 
+function showDetail(code) {
+  const c = countries.find((item) => item.cca3 === code);
+  if (!c) return;
+
+  controlsEl.classList.add("hidden");
+  gridEl.classList.add("hidden");
+  detailEl.classList.remove("hidden");
+  detailEl.textContent = "";
+
+  const back = document.createElement("button");
+  back.className = "btn";
+  back.dataset.back = "true";
+  back.textContent = "← Back";
+
+  const box = document.createElement("div");
+  box.className = "detail-box";
+
+  const img = document.createElement("img");
+  img.src = getFlag(c);
+  img.alt = getName(c);
+
+  const h2 = document.createElement("h2");
+  h2.textContent = getName(c);
+
+  const cap = document.createElement("p");
+  cap.textContent = `Capital: ${getCapital(c)}`;
+
+  const rgn = document.createElement("p");
+  rgn.textContent = `Region: ${c.region || "N/A"}`;
+
+  const pop = document.createElement("p");
+  pop.textContent = `Population: ${getPop(c)}`;
+
+  box.append(img, h2, cap, rgn, pop);
+  detailEl.append(back, box);
+}
+
 async function loadCountries() {
   setStatus("Loading...");
   try {
@@ -104,5 +141,16 @@ async function loadCountries() {
 
 searchEl.addEventListener("input", renderList);
 regionEl.addEventListener("change", renderList);
+
+document.addEventListener("click", (e) => {
+  const detBtn = e.target.closest("[data-code]");
+  if (detBtn) return showDetail(detBtn.dataset.code);
+
+  if (e.target.closest("[data-back]")) {
+    detailEl.classList.add("hidden");
+    controlsEl.classList.remove("hidden");
+    gridEl.classList.remove("hidden");
+  }
+});
 
 loadCountries();
