@@ -41,10 +41,20 @@ function setStatus(msg) {
 
 function renderList() {
   gridEl.textContent = "";
+  const q = searchEl.value.trim().toLowerCase();
+  const reg = regionEl.value;
+
+  const list = countries.filter((c) => {
+    const okName = !q || getName(c).toLowerCase().includes(q);
+    const okReg = reg === "all" || c.region === reg;
+    return okName && okReg;
+  });
+
   if (!countries.length) return;
+  if (!list.length) return setStatus("No countries found.");
   setStatus("");
 
-  countries.forEach((c) => {
+  list.forEach((c) => {
     const card = document.createElement("div");
     card.className = "card";
 
@@ -91,5 +101,8 @@ async function loadCountries() {
     setStatus("Failed to load countries.");
   }
 }
+
+searchEl.addEventListener("input", renderList);
+regionEl.addEventListener("change", renderList);
 
 loadCountries();
