@@ -73,3 +73,22 @@ body {
   cursor: pointer;
   margin-top: 6px;
 }
+
+.detail-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.detail-box img {
+  max-width: 240px;
+  border-radius: 6px;
+}
+
+.hidden {
+  display: none;
+}
