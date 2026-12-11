@@ -201,11 +201,15 @@ const loadCountries = function () {
     });
 };
 
-// Filter events
+// Search event
 search.addEventListener("input", function () {
+  if (search.value.trim() !== "") {
+    region.selectedIndex = 0;
+  }
   renderCards(getFiltered());
 });
 
+// Region event
 region.addEventListener("change", function () {
   renderCards(getFiltered());
 });

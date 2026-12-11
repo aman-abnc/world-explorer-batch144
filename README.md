@@ -1,14 +1,14 @@
 # World Explorer
 
-A lightweight, educational web application built with HTML, CSS, and Vanilla JavaScript (`app.js` under 100 lines) to explore country data including flags, capitals, regions, and populations.
+A simple web app built with HTML, CSS, and JavaScript to browse countries, filter by name or region, and view country details.
 
 ## Features
+- Fetch country data from the countries JSON API
 - Search countries by name
 - Filter countries by region
-- View country details with back navigation
-- Basic loading, error, and empty state feedback
+- View country details (flag, capital, region, subregion, area) with a back button
 
 ## Tech Stack
 - HTML
 - CSS
-- Vanilla JavaScript
+- JavaScript (Fetch API & DOM)
